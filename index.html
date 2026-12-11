@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple COSTAR prompt builder to help you create clear, effective AI prompts.">
+  <title>COSTAR Prompt Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="COSTAR Prompt Builder home">
+      <span class="brand-mark">C</span>
+      <span>COSTAR <small>PROMPT BUILDER</small></span>
+    </a>
+    <span class="header-note">A practical tool for better prompts</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">PROMPT WORKSHOP</p>
+      <h1>Build better prompts.<br><span>Get better results.</span></h1>
+      <p class="intro-copy">Work through six simple components to turn your instructions into a clear, reusable prompt for your AI assistant.</p>
+    </section>
+
+    <section class="workspace" aria-label="Prompt builder">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">START HERE</p>
+          <h2>Build your prompt</h2>
+        </div>
+        <span class="progress-pill" id="progressLabel">0 of 6 completed</span>
+      </div>
+
+      <div class="template-row">
+        <label for="templateSelect">Start with a template</label>
+        <select id="templateSelect">
+          <option value="custom">Start from scratch</option>
+          <option value="email">Professional email</option>
+          <option value="academic">Academic writing</option>
+          <option value="social">Social media post</option>
+        </select>
+      </div>
+
+      <form id="promptForm">
+        <div class="field">
+          <div class="field-title"><span class="letter">C</span><div><h3>Context</h3><p>What background information should the AI know?</p></div></div>
+          <textarea id="context" rows="3" placeholder="e.g. I work for a non-profit organisation and am preparing a public communication about climate change."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-title"><span class="letter">O</span><div><h3>Objective</h3><p>What do you want the AI to accomplish?</p></div></div>
+          <textarea id="objective" rows="3" placeholder="e.g. Write a 350-word email about climate change."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-title"><span class="letter">S</span><div><h3>Style</h3><p>How should the content be written?</p></div></div>
+          <textarea id="style" rows="2" placeholder="e.g. Use the style of a popular lifestyle publication."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-title"><span class="letter">T</span><div><h3>Tone</h3><p>What should the output sound like?</p></div></div>
+          <textarea id="tone" rows="2" placeholder="e.g. Informal, friendly and approachable."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-title"><span class="letter">A</span><div><h3>Audience</h3><p>Who will read or use the output?</p></div></div>
+          <textarea id="audience" rows="2" placeholder="e.g. General readers in Singapore."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-title"><span class="letter">R</span><div><h3>Response</h3><p>What should the final output look like?</p></div></div>
+          <textarea id="response" rows="3" placeholder="e.g. Organise the email into paragraphs of about 100 words each. End with a call to action encouraging readers to sign up for the newsletter."></textarea>
+        </div>
+      </form>
+
+      <section class="preview" aria-live="polite">
+        <div class="preview-top">
+          <div><p class="eyebrow">YOUR OUTPUT</p><h2>Generated prompt</h2></div>
+          <div class="format-switch" role="group" aria-label="Prompt format">
+            <button type="button" class="format-button active" data-format="structured" aria-pressed="true">Structured</button>
+            <button type="button" class="format-button" data-format="paragraph" aria-pressed="false">Paragraph</button>
+          </div>
+        </div>
+        <div class="prompt-output" id="promptOutput"><span class="placeholder">Your prompt will appear here as you complete the fields above.</span></div>
+        <div class="actions">
+          <button type="button" class="button primary" id="copyButton" disabled>Copy prompt</button>
+          <button type="button" class="button secondary" id="downloadButton" disabled>Download .txt</button>
+          <button type="button" class="button text-button" id="resetButton">Reset</button>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </section>
+    </section>
+
+    <section class="guide">
+      <button type="button" class="guide-toggle" id="guideToggle" aria-expanded="false" aria-controls="guideContent">
+        <span><span class="eyebrow">THE FRAMEWORK</span><strong>Understanding COSTAR</strong></span>
+        <span class="chevron" aria-hidden="true">+</span>
+      </button>
+      <div class="guide-content" id="guideContent" hidden>
+        <div><b>C — Context</b><p>Provide the background, situation and relevant details.</p></div>
+        <div><b>O — Objective</b><p>State the task and the outcome you want to achieve.</p></div>
+        <div><b>S — Style</b><p>Describe the writing style, genre or professional conventions.</p></div>
+        <div><b>T — Tone</b><p>Specify the attitude or manner of communication.</p></div>
+        <div><b>A — Audience</b><p>Identify the intended readers and what they may need to know.</p></div>
+        <div><b>R — Response</b><p>Set the format, length, structure and other output requirements.</p></div>
+      </div>
+    </section>
+
+    <footer><span>COSTAR PROMPT BUILDER</span><span>Use, adapt and refine your prompts.</span></footer>
+  </main>
+</body>
+</html>
